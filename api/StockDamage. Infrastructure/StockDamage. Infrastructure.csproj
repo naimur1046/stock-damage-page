@@ -19,6 +19,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\StockDamage.Application\StockDamage.Application.csproj" />
       <ProjectReference Include="..\StockDamage.Domain\StockDamage.Domain.csproj" />
     </ItemGroup>
 

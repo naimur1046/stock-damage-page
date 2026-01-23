@@ -6,4 +6,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\StockDamage.Domain\StockDamage.Domain.csproj" />
+    </ItemGroup>
+
 </Project>
