@@ -1,0 +1,88 @@
+/* Stock Damage Page - Custom Styles (Bootstrap 5 Enhancements) */
+
+/* Header Icons Hover Effect */
+.header-icons i {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.header-icons i:hover {
+    opacity: 0.75;
+}
+
+/* Form Controls - Enhanced Focus State */
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Toast Notification - Minimum Width */
+.toast {
+    min-width: 300px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .col-form-label {
+        text-align: left !important;
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* Edit Mode Highlight - Warning Background */
+.edit-mode {
+    background-color: var(--bs-warning-bg-subtle, #fff3cd) !important;
+}
+
+/* Custom Scrollbar for Table (Webkit browsers) */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: var(--bs-secondary-bg, #f1f1f1);
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--bs-secondary, #c1c1c1);
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-secondary-text, #a1a1a1);
+}
+
+/* Required Field Indicator */
+.required-field::after {
+    content: " *";
+    color: var(--bs-danger, #dc3545);
+}
+
+/* Entry Row Animation for New Entries */
+@keyframes highlightRow {
+    0% {
+        background-color: var(--bs-success-bg-subtle, #d4edda);
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+.highlight-new {
+    animation: highlightRow 1s ease-out;
+}
+
+/* Print Styles - Additional Customizations */
+@media print {
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .card-header {
+        background-color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
