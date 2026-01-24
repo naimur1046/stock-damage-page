@@ -1,5 +1,10 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using Serilog;
+using StockDamage._Infrastructure.Context;
+using StockDamage._Infrastructure.Repositories;
+using StockDamage.Application.Interfaces;
+using StockDamage.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,14 +39,30 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// builder.Services.AddScoped<IStockDamageService, StockDamageService>();
+builder.Services.AddScoped<IGodownRepository, GodownRepository>();
+builder.Services.AddScoped<ISubItemCodeRepository, SubItemCodeRepository>();
+builder.Services.AddScoped<IStockRepository, StockRepository>();
+builder.Services.AddScoped<ICurrencyRepository, CurrencyRepository>();
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<IStockDamageRepository, StockDamageRepository>();
 
-// 🔔 add repository + dbcontext here later
-// builder.Services.AddDbContext<AppDbContext>(...);
-// builder.Services.AddScoped<IStockDamageRepository, StockDamageRepository>();
+builder.Services.AddScoped<IGodownService, GodownService>();
+builder.Services.AddScoped<ISubItemCodeService, SubItemCodeService>();
+builder.Services.AddScoped<IStockService, StockService>();
+builder.Services.AddScoped<ICurrencyService, CurrencyService>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+builder.Services.AddScoped<IStockDamageService, StockDamageService>();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    dbContext.Database.Migrate();
+}
 
 if (app.Environment.IsDevelopment())
 {
@@ -57,10 +78,14 @@ app.UseHttpsRedirection();
 
 app.UseCors();
 
+app.UseStaticFiles();
+
 app.UseSerilogRequestLogging();
 
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapFallbackToFile("index.html");
 
 app.Run();
