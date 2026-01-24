@@ -18,7 +18,7 @@ public class GodownService : IGodownService
 
         return godowns.Select(g => new GodownGetDto
         {
-            AutoSlNo = g.AutoSlNo,
+            Id = g.Id,
             GodownNo = g.GodownNo,
             GodownName = g.GodownName
         }).ToList();
