@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using Serilog;
 using StockDamage._Infrastructure.Context;
+using StockDamage._Infrastructure.Data;
 using StockDamage._Infrastructure.Repositories;
 using StockDamage.Application.Interfaces;
 using StockDamage.Application.Services;
@@ -60,8 +61,11 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    dbContext.Database.Migrate();
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<ApplicationDbContext>();
+    var logger = services.GetRequiredService<ILogger<Program>>();
+
+    await DbInitializer.InitializeAsync(context, logger);
 }
 
 if (app.Environment.IsDevelopment())
