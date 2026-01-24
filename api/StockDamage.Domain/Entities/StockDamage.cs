@@ -1,8 +1,7 @@
 namespace StockDamage.Domain.Entities;
 
-public class StockDamage
+public class StockDamage : BaseEntity
 {
-    public int Id { get; set; }
     public string WarehouseName { get; set; } = string.Empty;
     public string SubItemCode { get; set; } = string.Empty;
     public decimal Quantity { get; set; }
