@@ -1,8 +1,7 @@
 namespace StockDamage.Domain.Entities;
 
-public class StockDamageEntry
+public class StockDamageEntry : BaseEntity
 {
-    public int Id { get; set; }
     public string VoucherNo { get; set; } = string.Empty;
     public DateTime Date { get; set; }
     public int GodownAutoSlNo { get; set; }
@@ -24,5 +23,4 @@ public class StockDamageEntry
     public string EmployeeName { get; set; } = string.Empty;
     public string DrACHead { get; set; } = string.Empty;
     public string Comments { get; set; } = string.Empty;
-    public DateTime CreatedDate { get; set; }
 }
