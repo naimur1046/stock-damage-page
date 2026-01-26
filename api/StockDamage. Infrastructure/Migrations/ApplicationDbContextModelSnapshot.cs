@@ -24,53 +24,88 @@ namespace StockDamage._Infrastructure.Migrations
 
             modelBuilder.Entity("StockDamage.Domain.Entities.Currency", b =>
                 {
-                    b.Property<int>("AutoSlNo")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("AutoSlNo");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AutoSlNo"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("ConversionRate")
                         .HasPrecision(18, 6)
                         .HasColumnType("decimal(18,6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("CurrencyName")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("AutoSlNo");
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
 
                     b.ToTable("Currencies");
 
                     b.HasData(
                         new
                         {
-                            AutoSlNo = 1,
+                            Id = 1,
                             ConversionRate = 1.0m,
-                            CurrencyName = "BDT"
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrencyName = "BDT",
+                            IsActive = true,
+                            IsDeleted = false
                         },
                         new
                         {
-                            AutoSlNo = 2,
+                            Id = 2,
                             ConversionRate = 110.50m,
-                            CurrencyName = "USD"
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrencyName = "USD",
+                            IsActive = true,
+                            IsDeleted = false
                         },
                         new
                         {
-                            AutoSlNo = 3,
+                            Id = 3,
                             ConversionRate = 120.75m,
-                            CurrencyName = "EUR"
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CurrencyName = "EUR",
+                            IsActive = true,
+                            IsDeleted = false
                         });
                 });
 
             modelBuilder.Entity("StockDamage.Domain.Entities.Employee", b =>
                 {
-                    b.Property<int>("AutoSlNo")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("AutoSlNo");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AutoSlNo"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("EmployeeCode")
                         .IsRequired()
@@ -82,38 +117,66 @@ namespace StockDamage._Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.HasKey("AutoSlNo");
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
 
                     b.ToTable("Employees");
 
                     b.HasData(
                         new
                         {
-                            AutoSlNo = 1,
+                            Id = 1,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeCode = "EMP001",
-                            EmployeeName = "John Doe"
+                            EmployeeName = "John Doe",
+                            IsActive = true,
+                            IsDeleted = false
                         },
                         new
                         {
-                            AutoSlNo = 2,
+                            Id = 2,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeCode = "EMP002",
-                            EmployeeName = "Jane Smith"
+                            EmployeeName = "Jane Smith",
+                            IsActive = true,
+                            IsDeleted = false
                         },
                         new
                         {
-                            AutoSlNo = 3,
+                            Id = 3,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeCode = "EMP003",
-                            EmployeeName = "Robert Johnson"
+                            EmployeeName = "Robert Johnson",
+                            IsActive = true,
+                            IsDeleted = false
                         });
                 });
 
             modelBuilder.Entity("StockDamage.Domain.Entities.Godown", b =>
                 {
-                    b.Property<int>("AutoSlNo")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("AutoSlNo");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AutoSlNo"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("GodownName")
                         .IsRequired()
@@ -125,32 +188,69 @@ namespace StockDamage._Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("AutoSlNo");
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
 
                     b.ToTable("Godowns");
 
                     b.HasData(
                         new
                         {
-                            AutoSlNo = 1,
+                            Id = 1,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GodownName = "Main Warehouse",
-                            GodownNo = "GDN001"
+                            GodownNo = "GDN001",
+                            IsActive = true,
+                            IsDeleted = false
                         },
                         new
                         {
-                            AutoSlNo = 2,
+                            Id = 2,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GodownName = "Secondary Warehouse",
-                            GodownNo = "GDN002"
+                            GodownNo = "GDN002",
+                            IsActive = true,
+                            IsDeleted = false
                         });
                 });
 
             modelBuilder.Entity("StockDamage.Domain.Entities.Stock", b =>
                 {
-                    b.Property<int>("AutoSlNo")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("AutoSlNo");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AutoSlNo"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("StockQuantity")
                         .HasPrecision(18, 4)
@@ -161,26 +261,35 @@ namespace StockDamage._Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("AutoSlNo");
+                    b.HasKey("Id");
 
                     b.ToTable("Stocks");
 
                     b.HasData(
                         new
                         {
-                            AutoSlNo = 1,
+                            Id = 1,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            IsDeleted = false,
                             StockQuantity = 500m,
                             SubItemCode = "ITEM001"
                         },
                         new
                         {
-                            AutoSlNo = 2,
+                            Id = 2,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            IsDeleted = false,
                             StockQuantity = 200m,
                             SubItemCode = "ITEM002"
                         },
                         new
                         {
-                            AutoSlNo = 3,
+                            Id = 3,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            IsDeleted = false,
                             StockQuantity = 150m,
                             SubItemCode = "ITEM003"
                         });
@@ -207,6 +316,9 @@ namespace StockDamage._Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
@@ -242,6 +354,12 @@ namespace StockDamage._Infrastructure.Migrations
                     b.Property<int>("GodownAutoSlNo")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ItemCode")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -251,6 +369,12 @@ namespace StockDamage._Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("Quantity")
                         .HasPrecision(18, 4)
@@ -293,11 +417,30 @@ namespace StockDamage._Infrastructure.Migrations
 
             modelBuilder.Entity("StockDamage.Domain.Entities.SubItemCode", b =>
                 {
-                    b.Property<int>("AutoSlNo")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("AutoSlNo");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AutoSlNo"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("SubItemCodeValue")
                         .IsRequired()
@@ -318,14 +461,17 @@ namespace StockDamage._Infrastructure.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)");
 
-                    b.HasKey("AutoSlNo");
+                    b.HasKey("Id");
 
                     b.ToTable("SubItemCodes");
 
                     b.HasData(
                         new
                         {
-                            AutoSlNo = 1,
+                            Id = 1,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            IsDeleted = false,
                             SubItemCodeValue = "ITEM001",
                             SubItemName = "Steel Rod 10mm",
                             Unit = "KG",
@@ -333,7 +479,10 @@ namespace StockDamage._Infrastructure.Migrations
                         },
                         new
                         {
-                            AutoSlNo = 2,
+                            Id = 2,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            IsDeleted = false,
                             SubItemCodeValue = "ITEM002",
                             SubItemName = "Cement Bag 50kg",
                             Unit = "BAG",
@@ -341,7 +490,10 @@ namespace StockDamage._Infrastructure.Migrations
                         },
                         new
                         {
-                            AutoSlNo = 3,
+                            Id = 3,
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = true,
+                            IsDeleted = false,
                             SubItemCodeValue = "ITEM003",
                             SubItemName = "Paint Can 5L",
                             Unit = "CAN",
